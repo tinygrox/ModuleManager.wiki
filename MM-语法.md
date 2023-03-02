@@ -61,19 +61,27 @@ PART
 ### 依赖项（Dependency）
 （与作者同鸽，下节有看）
 ## Mod 依赖检查（Mod dependency checking）
-现在你可以在文件中任意地方使用 NEEDS 这个语法段。这不仅仅只是个 MM patch了，这个玩意理论上可以用在任何地方：值、节点、patch，只要你喜欢，随便用。（这是前所未有的史诗级新功能）
+现在你可以在文件中任意地方使用 NEEDS 这个语法段。这不仅仅只是个 MM patch 了，这个玩意理论上可以用在任何地方：值、节点、patch，只要你喜欢，随便用。（这是前所未有的史诗级新功能）
 举个例子：
 ```
 PART:NEEDS[RealFuels|ModularFuelSystem]
 {
     name = myPartName
 
-    description:NEEDS[RealFuels&!ModularFuelSystem] = 这个地方会在安装了 real fuels 时生效
-    description:NEEDS[ModularFuelSystem&!RealFuels] = 这个地方会在安装了 modular fuel system 时生效
+    description:NEEDS[RealFuels&!ModularFuelSystem] = 安装 real fuels 时显示这个字段
+    description:NEEDS[ModularFuelSystem&!RealFuels] = 安装 modular fuel system 时显示这个字段
 }
 ```
 所以有啥用呢，这意味着首先定义的这个部件只会在 GameData 下出现了 RealFuels 或是 ModularFuelSystem 文件夹时（即安装了 real fuels 或是 modular fuel system 的时候）才会被定义。然后根据出现的文件夹名称，description 字段会有 2 个不同的选择。
 如果你是个 Mod 开发人员，想根据安装的内容来创建不同的部件，这就会非常有用。（PS. 实际上汉化也可以这么用，就是太烦）
 这个 NEEDS 语法段的依赖项判断是基于下面：
-- 有指定名称的 .dll 插件文件
-- 在 GameData 目录下有个指定名称的子文件夹。（文件夹名称中存在空格也会被当成同一个，但还是请把空格去掉：`GameData/My Mod`=>`:NEEDS[MyMod]`）
+- 某个 .dll 文件中的 Assembly name（程序集名称）
+- 在 GameData 目录下存在的子文件夹名称。（如文件夹名称中存在空格也会被当成没有空格的名称，但还是请把空格去掉：`GameData/My Mod`=>`:NEEDS[MyMod]`）
+- FOR[Blah] 的定义也会是 NEEDS[Blah]
+利用程序集名称（Assembly name）作为判断（那种编译生成后的 DLL 文件就有这个内容）可以让你总是能够让 MM 调用到那个文件，不怕重命名 DLL 文件名称后 MM 就调用失效。程序集名称通常和 DLL 文件名称是一致的，通常，但不总是。你可以在文件资源管理器中找到那个 DLL 文件，然后右键-**属性**，然后选择**详细信息**，**文件说明**就是这个DLL的程序集名称。
+
+你可以在 NEEDS 语法段内使用`&`（英文 ampersand）用来进行`逻辑与（AND）`操作，`|`（英文 pipe）来进行`逻辑或（OR）`操作，`!`（英文 exclamation）进行`逻辑非（NOT）`操作。为了向下兼容，逗号`,`（英文 comma）将作为`&`的别名（alias）使用。如果你组合使用了一堆`|`和`&`，例如`NEEDS[Mod1|Mod2&!Mod3|Mod4]`这语句等同于`(Mod1 OR Mod2) AND ((NOT Mod3) OR Mod4)`。在 MM 中括号不改变任何运算的优先级顺序，作者声称实现这个功能呢对于一个解释器来说太过于复杂了。总会有个办法能只是利用这种形式来表示出你想要的约束条件，尽管可能写出来会很复杂，但是现在为止还没有真正看到那种非常非常复杂的用例。
+
+在下面的章节中，为了文字内容清晰，我没有放入 NEEDS 语法段，但是再提一次，你可以在任何位置使用 NEEDS
+
+## patch 中可用的运算符 - 还有运算顺序

@@ -101,10 +101,10 @@ Patch 的一般形式为：
 现在将其分解：
 
 * `<Op>`（Operator，操作符） 是下列其中之一
-  * 不写，用来[插入](#插入Insert)
+  * 不写，用来[插入](#插入)
   * `@` 用来[修改](#修改---)
-  * `+`或`$`用来[复制](#复制---或-)
-  * `-`或`!`用来[删除](#删除)
+  * `+`或`$`用来[复制](#复制----或-)
+  * `-`或`!`用来[删除](#删除----或-)
   * `%` 用来[编辑或新建](#编辑或新建)
 * `<Name-With_Wildcards>`：这可能会让你和值的名称混淆。通配符（Wildcards）不总是适合在任意操作中使用。通配符比如`?`，可代表任意的单个字符；`*`代表任意的字符串。请注意，patch 中的值名称只能够含有字母和数字。如果名称中包含空格或其他字符，请用`?`来匹配。
 * `(, <index>?)`：Optional index. Again, not available with every option. Not that these indexes are ''with respect to all name matches'' not the total index in the node. I will support negative indexes for running back through the list soon. Also * is not yet supported.（没搞懂，先不翻）
@@ -122,7 +122,7 @@ Patch 的一般形式为：
 * `(:HAS[has block])?`：可选项。你不能（目前还不能）在 HAS 里使用 index。This has been described previously. If this is present then all matches will be matched, there's no indexing available currently. 
 * `(,<index-or-*>)?`：Index to select particular match zero-based. 0 is the first node, -1 is the last node. Values "off the end" will match the end, so large positive matches the end, and large negative matches the beginning. Again this matches ''against everything the wildcard selects in order''. * here will match everything.
 
-### 插入（Insert）
+### 插入
 
 插入是默认的操作符：如果你没有指定任何其他的操作符，那么这个 patch 的行为就是插入操作。你现在可以指定要插入的位置索引，否则将默认在列表后端插入。
 
@@ -222,3 +222,5 @@ Patch 的一般形式为：
 }
 ```
 上面的内容将会给我们一个 myPartName 的完整副本（在这个例子中代表的是一个引擎部件），有一个新的 name 并且引擎的最大推力加倍。其他剩下的属性，如 AtmosphereCurves（比冲）和 description（描述）都会保持与原部件一致。
+
+### 删除 - ! 或 -

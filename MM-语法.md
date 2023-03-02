@@ -187,7 +187,7 @@ Patch 的一般形式为：
 	@numeric += 5
 	@numeric *= 20
         @numeric != 2 // 对 numeric 的值的进行开方
-	// 正则表达式。 对出现的任何 “tw” 替换为 “mo”，所以这样会将“twotwo”变成“moomoo”
+	// 正则表达式。 对出现的任何“tw”替换为“mo”，所以这样会将“twotwo”变成“moomoo”
         // 还要注意指定 index
 	@multiVal,1 ^= :tw:mo:
 }
@@ -224,3 +224,35 @@ Patch 的一般形式为：
 上面的内容将会给我们一个 myPartName 的完整副本（在这个例子中代表的是一个引擎部件），有一个新的 name 并且引擎的最大推力加倍。其他剩下的属性，如 AtmosphereCurves（比冲）和 description（描述）都会保持与原部件一致。
 
 ### 删除 - ! 或 -
+
+删除节点或值。在列表中的后面的所有东西的顺序都会往前一步。
+对于节点来说，所有包含的项都能用于来定位指向这个节点，包括 index、* index、HAS 和 name 中的通配符。如果这里有多个匹配项且 index 未指定，则默认对所有节点进行进行操作。
+
+对于值来说，同样的所有选项也是能用于来定位指向这个值。如未指定 index 那么所有匹配的值将会被删除 - **这与修改操作的行为不同**。作者说未来可能会改一下将修改也变成这样的。
+
+举个例子：
+
+```
+@PART[nodeDelete]
+{
+	// 删除第一个副本
+	-MODULE[module2] {}
+	// 删除指定 index 的项
+	-MODULE,2 { }
+	// 删除倒数第 index 项
+	-MODULE,-2 { }
+	// 删掉指定 index 的项，如超出，则删除末尾的项
+	-MODULE,9999 { }
+	@MODULE[module1]
+	{
+		// 未指定 index （全部删除）
+		-multiVal = dummy
+		// 指定 index
+		-multiVal2,0 = dummy
+		// 通配符
+		-num*ic = dummy
+	}
+}
+```
+
+注意你仍然需要使用 { 和 } 来指定节点，使用值来指定值。如果不这样做，KSP 会将值和节点视认为无效，并在 Module Manager 接手前就删掉该内容。

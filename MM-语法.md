@@ -40,7 +40,7 @@ PART
 ### Selection
 （原文只有一个 Soon，也是鸽）
 ### Patch 应用顺序（Patch order）
-用 BEFORE、FOR 和 AFTER 这些关键字用来控制你写的 patch 的应用顺序，详情请看[这个页面]()。
+用 BEFORE、FOR 和 AFTER 这些关键字用来控制你写的 patch 的应用顺序，详情请看[这个页面](Patch-优先级)。
 ### 样例
 在`GameData/New_Horizons/.../SomePlanet.cfg`（New Horizons 这是个老牌星球包 Mod 了，不知道 1.12 还能不能用）里：
 ```
@@ -76,7 +76,7 @@ PART:NEEDS[RealFuels|ModularFuelSystem]
 
 所以有啥用呢，这意味着首先定义的这个部件只会在 GameData 下出现了 RealFuels 或是 ModularFuelSystem 文件夹时（即安装了 real fuels 或是 modular fuel system 的时候）才会被定义。然后根据出现的文件夹名称，description 字段会有 2 个不同的选择。
 
-如果你是个 Mod 开发人员，想根据安装的内容来创建不同的部件，这就会非常有用。（PS. 实际上汉化也可以这么用，就是太烦）
+如果你是个 Mod 开发人员，想根据安装的内容来创建不同的部件，这就会非常有用。_（PS. 实际上汉化也可以这么用，就是太烦）_
 
 这个 NEEDS 语法段的依赖项判断是基于下面：
 

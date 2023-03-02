@@ -42,11 +42,78 @@ MM 会通过以下操作来生成一个不区分大小写的包含 mod 名称的
 * 扫描所有配置文件（configs）以便解析 FOR[_modname_] ，然后添加_modname_到已加载 mod 列表中
 * 扫描 GameData 目录并将 _modname_ 添加到加载的 mod 列表中，删除文件夹名称中的空格字符（空格、tab 制表符和 Unicode/.NET 定义的某几个字符都会被删除）
 
-MM 之后
+MM 之后会删除那些带有 NEEDS、BEFORE、AFTER 的且 _modname_ 无效的 patch
+
+举个例子：下列 3 个的任意一个操作都会让你能引用 MyCoolMod：
+
+> ```
+> GameData/ModMakerName/Mod/MyCoolMod.dll
+> ```
+
+> ```
+> %PART:FOR[MyCoolMod]
+> {
+>     name = MyNewPart
+> }
+> ```
+
+> ```
+> GameData/MycoolMod
+> ```
+
+因为 MM 的这种功能，所以我们鼓励 Mod 作者的 Mod 拥有子目录时，至少编写一个带 :FOR 的 patch，这样可以让其他 Modder 们可以引用到该 Mod
 
 ## :FIRST 命令
-## :BEFORE[_modname_]、:FOR[_modname_] 和 :AFTER[_modname_] 命令
+这些 patch 会在游戏载入完 database 后运行/应用，顺序在其他任何的 patch 之前。所有的带有 :FIRST 的 patch 都会按照【目录名|子目录名|文件名】的字母顺序应用
 
-### 不推荐使用
+举个例子：对部件的复制操作永远都不会生效，因为这个部件在执行复制操作前已经在执行带有 FIRST 命令的语句中被删除。
+
+> ```
+> PART
+> {
+>     name = MyNewPart
+>     valueEdit1 = 1
+> }
+> 
+> !PART[MyNewPart]:FIRST {}
+> 
+> +PART[MyNewPart]
+> {  
+>     name = MyNewPart2
+>     @valueEdit1 = 2
+> }
+> ```
+
+## :BEFORE[_modname_]、:FOR[_modname_] 和 :AFTER[_modname_] 命令
+这些命令只会在指定的 modname 成功加载到列表后 patch 才会应用。patch 会遍历按字母顺序排列的 _modname_ 列表，应用所有的带 BEFORE、FOR 最后带 AFTER 的 patch。
+
+patch 都会按照【目录名|子目录名|文件名】的字母顺序应用
+
+### 不推荐使用 :FOR 命令去引用你当前的 Mod 以外的其他 Mod
+其他命令（:BEFORE[_modname_]、:AFTER[_modname_]、:LAST[_modname_]）不会像 :FOR 那样记录 _modname_
+
+举个例子：
+
+现在有一个部件：
+
+```
+PART
+{
+    name = MyCoolPart
+    value = ORIGINAL
+}
+```
+
+现有 2 个 patch 在 2 个 mod 里，分别为 MOD00 和 MOD005
+
+MOD00/PATCH00.CFG
+```
+@PART[MyCoolPart]
+{
+    @value = PATCH00
+}
+```
+
+
 
 ## :FINAL 命令

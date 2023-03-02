@@ -1,4 +1,4 @@
-# 基础 - KSP 如何对自己进行配置
+# 基础 - KSP 如何配置自己
 KSP 大量运用了 ConfigNode（配置节点）这个东西来定义各种配置行为。Modder 们主要通过这个方式来对部件 (Parts) 进行配置。[这里有个地方有个文档专门介绍了这些东西（英文 Wiki 页面）](https://wiki.kerbalspaceprogram.com/wiki/User:Greys)。但为了彰显本文档的存在目的，我们先给出以下内容：
 
 ```
@@ -156,21 +156,23 @@ Patch 的一般形式为：
 ```
 @MMTEST[nodeEdit]
 {
-	// edit by name, will select the first one if multiple nodes with same name
+	// 根据 name 进行修改，如果多个节点拥有相同的 name 则选择只第一个
 	@MODULE[module2] { ... }
-	// edit by wildcard, will select the first module with name ending with 2.
+	// 根据通配语句进行修改，只会选择第一个 name 的值以 2 结尾的 MODULE
 	@MODULE[*2] { ... }
-	// edit by index - will edit the second module (0 based indexing )
+	// 根据 index 索引 - 会选择第2个 MODULE 进行修改操作 （index 以 0 开始）
 	@MODULE,1 { ... }
-	// edit by name and index - will edit the second module with name=module2
+	// 根据 name 和 index 修改 - 只会选择第 2 个出现且 name = module2 的 MODULE
 	@MODULE[module2],1 { ... }
-	// edit by wildcard and index - will edit the sixth module with name ending with 2. If there's no fifth, edit the last one defined
+	// 根据通配语句和 index 修改 - 将会修改第 6 个 name 以 2 结尾的 MODULE，如果数量不满 6 个，则会修改最后一个符合匹配的项
 	@MODULE[*2],5 { ... }
-	// edit by wildcard and index - edit the last module with three letter name starting with c
+	// 根据通配语句和 index 修改 - 修改列表中最后一个 name 为 3 个字符且以 c 开头的 MODULE
 	@MODULE[c??],-1 { ... }
-        // edit with wildcarded index - will edit all modules under the part. Use carefully!
+        // 根据 wildcarded index 修改 - 将会修改这个 part 下所有的 MODULE。 谨慎使用！
         @MODULE,* { ... }
-        // edit with wildcard and wildcarded index - will edit all modules with name ending with 2.
+        // 根据通配符和 wildcarded index 修改 - 将会修改所有 name 以 2 结尾的 MODULE。
         @MODULE[*2],* { ... }
 }
 ```
+
+对于值来说，你还可选择现存在的节点值进行替换，

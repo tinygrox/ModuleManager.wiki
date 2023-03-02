@@ -142,3 +142,35 @@ Patch 的一般形式为：
 ```
 
 这段语句首先会在 partName 中的键值对列表添加 2 个新的值，名称为node_stack_atend会在列表末尾添加，名称为node_stack_atstart会在列表开头添加，同时在列表开头中插入一个新的 module 模块。
+
+很明显的，通配符、* indexes，还有其他的都不可用。只有这个值或者节点名称可以用。如果你输入了通配符，那么将会在输出流中一字不差的结束。
+
+### 修改 - @
+
+在指定位置修改某个节点（node）或值（value）。修改后列表内的顺序不会被调整（2.0.9 版本后的新功能）
+
+对于节点（node）来说，存在的所有项都能用来指向定位到这个节点，包括index、* index、HAS和 name 中的通配符。如果有多个匹配项且没能提供index的值，则只会修改第一个匹配项。
+
+举个例子
+
+```
+@MMTEST[nodeEdit]
+{
+	// edit by name, will select the first one if multiple nodes with same name
+	@MODULE[module2] { ... }
+	// edit by wildcard, will select the first module with name ending with 2.
+	@MODULE[*2] { ... }
+	// edit by index - will edit the second module (0 based indexing )
+	@MODULE,1 { ... }
+	// edit by name and index - will edit the second module with name=module2
+	@MODULE[module2],1 { ... }
+	// edit by wildcard and index - will edit the sixth module with name ending with 2. If there's no fifth, edit the last one defined
+	@MODULE[*2],5 { ... }
+	// edit by wildcard and index - edit the last module with three letter name starting with c
+	@MODULE[c??],-1 { ... }
+        // edit with wildcarded index - will edit all modules under the part. Use carefully!
+        @MODULE,* { ... }
+        // edit with wildcard and wildcarded index - will edit all modules with name ending with 2.
+        @MODULE[*2],* { ... }
+}
+```

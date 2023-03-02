@@ -320,8 +320,7 @@ EXAMPLE
 
 ## 变量 ##
 
-[社区论坛链接]()
-[社区论坛链接](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-18x-112x-module-manager-422-june-18th-2022-the-heatwave-edition/page/57/#comment-1402467)（更新）
+[社区论坛链接](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-18x-112x-module-manager-422-june-18th-2022-the-heatwave-edition/page/57/#comment-1402467)（更新，英文页面）
 
 概述：`#`表示某种类型的变量。
 `$`表示字符串变量的起始位置。`@`表示当前所在节点位置的不同顶层节点

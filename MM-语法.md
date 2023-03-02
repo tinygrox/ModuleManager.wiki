@@ -104,7 +104,7 @@ Patch 的一般形式为：
   * 不写，用来[插入](#插入)
   * `@` 用来[修改](#修改---)
   * `+`或`$`用来[复制](#复制----或-)
-  * `-`或`!`用来[删除](#删除----或-)
+  * `-`或`!`用来[删除](#删除----或--)
   * `%` 用来[编辑或新建](#编辑或新建)
 * `<Name-With_Wildcards>`：这可能会让你和值的名称混淆。通配符（Wildcards）不总是适合在任意操作中使用。通配符比如`?`，可代表任意的单个字符；`*`代表任意的字符串。请注意，patch 中的值名称只能够含有字母和数字。如果名称中包含空格或其他字符，请用`?`来匹配。
 * `(, <index>?)`：Optional index. Again, not available with every option. Not that these indexes are ''with respect to all name matches'' not the total index in the node. I will support negative indexes for running back through the list soon. Also * is not yet supported.（没搞懂，先不翻）

@@ -35,3 +35,45 @@ PART
     -MODULE,* { }
 }
 ```
+### 顶层节点（Top-level Node）
+（作者鸽了，我也没办法，只能鸽）
+### Selection
+（原文只有一个 Soon，也是鸽）
+### Patch 应用顺序（Patch order）
+用 BEFORE、FOR 和 AFTER 这些关键字用来控制你写的 patch 的应用顺序，详情请看[这个页面]()。
+### 样例
+在`GameData/New_Horizons/.../SomePlanet.cfg`（New Horizons 这是个老牌星球包 Mod 了，不知道 1.12 还能不能用）里：
+```
+// 这会在 Kopernicus 之后运行
+@Kopernicus:AFTER[Kopernicus]
+{
+...
+}
+```
+在`GameData/MyMod/.../MyMod.cfg`里：
+```
+// 这会在 New_Horizons 之后运行 这里多嘴一下，New_Horizons 是 GameData 里的存在的文件夹名称而不是 Mod 名称
+@Kopernicus:AFTER[New_Horizons]
+{
+...
+}
+```
+### 依赖项（Dependency）
+（与作者同鸽，下节有看）
+## Mod 依赖检查（Mod dependency checking）
+现在你可以在文件中任意地方使用 NEEDS 这个语法段。这不仅仅只是个 MM patch了，这个玩意理论上可以用在任何地方：值、节点、patch，只要你喜欢，随便用。（这是前所未有的史诗级新功能）
+举个例子：
+```
+PART:NEEDS[RealFuels|ModularFuelSystem]
+{
+    name = myPartName
+
+    description:NEEDS[RealFuels&!ModularFuelSystem] = 这个地方会在安装了 real fuels 时生效
+    description:NEEDS[ModularFuelSystem&!RealFuels] = 这个地方会在安装了 modular fuel system 时生效
+}
+```
+所以有啥用呢，这意味着首先定义的这个部件只会在 GameData 下出现了 RealFuels 或是 ModularFuelSystem 文件夹时（即安装了 real fuels 或是 modular fuel system 的时候）才会被定义。然后根据出现的文件夹名称，description 字段会有 2 个不同的选择。
+如果你是个 Mod 开发人员，想根据安装的内容来创建不同的部件，这就会非常有用。（PS. 实际上汉化也可以这么用，就是太烦）
+这个 NEEDS 语法段的依赖项判断是基于下面：
+- 有指定名称的 .dll 插件文件
+- 在 GameData 目录下有个指定名称的子文件夹。（文件夹名称中存在空格也会被当成同一个，但还是请把空格去掉：`GameData/My Mod`=>`:NEEDS[MyMod]`）

@@ -288,6 +288,54 @@ Patch 的一般形式为：
 ```
 RENAMED
 {
-    // Contents omitted.
+    // 内容省略。
+}
+```
+
+### 复制节点 - \#
+
+将位于其他位置的节点复制到指定位置是可行的操作：
+
+```
+EXAMPLE { NESTED { TARGET { foo = bar } } }
+@EXAMPLE
+{
+    #/NESTED/TARGET {}
+}
+```
+
+结果
+
+```
+EXAMPLE
+{
+    NESTED { TARGET { foo = bar } }
+    TARGET { foo = bar }
+}
+```
+
+## 测试用例 / 例子
+
+[这里](https://github.com/sarbian/ModuleManager/tree/master/Tests)有些用来进行自动化测试的测试用例。这些用例也是展示它能如何工作的绝佳好例子。
+
+## 变量 ##
+
+[社区论坛链接]()
+[社区论坛链接](https://forum.kerbalspaceprogram.com/index.php?/topic/50533-18x-112x-module-manager-422-june-18th-2022-the-heatwave-edition/page/57/#comment-1402467)（更新）
+
+概述：`#`表示某种类型的变量。
+`$`表示字符串变量的起始位置。`@`表示当前所在节点位置的不同顶层节点
+从这里开始，你可以像浏览文件目录一样定位节点：
+```
+//这会返回 RE-M3“主帆”液体燃料引擎：
+@title = #$@PART[liquidEngine1-2]/title$ 
+
+//这里将会返回当前部件的质量：
+@MODULE[ModuleEngines]
+{
+    @PROPELLANT[LiquidFuel]
+    {
+        @mass = #$../../mass$
+    }
 }
 ```

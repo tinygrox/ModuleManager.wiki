@@ -104,9 +104,9 @@ PART
 }
 ```
 
-现有 2 个 patch 在 2 个 mod 里，分别为 MOD00 和 MOD005
+现有一堆 patch 在 2 个 mod 里，分别为 MOD00 和 MOD005
 
-MOD00/PATCH00.CFG
+MOD00/PATCH00.cfg
 ```
 @PART[MyCoolPart]
 {
@@ -114,6 +114,49 @@ MOD00/PATCH00.CFG
 }
 ```
 
+MOD00/PATCH01.cfg
+```
+@PART[MyCoolPart]:BEFORE[MOD01]
+{
+    @value = PATCH01
+}
+```
 
+MOD00/PATCH02.cfg
+```
+@PART[MyCoolPart]:AFTER[MOD00]
+{
+    @value = PATCH02
+}
+```
+
+MOD00/PATCH03.cfg
+```
+@PART[MyCoolPart]:FOR[MOD00]
+{
+    @value = PATCH03
+}
+```
+
+MOD05/PATCHMOD00FROMMOD05.cfg
+```
+@PART[MyCoolPart]:FOR[MOD00]
+{
+    @value = PATCHMOD00FROMMOD05
+}
+```
+
+当 MM 在处理这些时：
+* PATCH01.cfg 的 patch 会被删除，因为 BEFORE 的条件不满足（没有MOD01）
+* value 的值会先被设置为 PATCH00 （在 :FIRST 操作后，但在其他操作之前）
+* value 的值被设置为 PATCH03 在 FOR[MOD00] 的 patch 应用后
+* value 的值被设置为 PATCHMOD00FROMMOD05 在FOR [MOD00] 的patch 应用之后，根据字母顺序应用
+* value 的值最后被设置为 PATCH02 在 AFTER[MOD00] 执行后。
+
+理清在 MM 中哪些操作会覆盖哪些操作会成为一大挑战性难题，特别是在那些，比如那种会在所有 PART 节点上修改内容的 Mod 中。
 
 ## :FINAL 命令
+
+This pass should be reserved, if possible, for end-user patches only, not distributed mods.（不是很懂这句话啥意思）
+这个命令会在所有的 FIRST 运行完毕后、无命令的 patch 加载、BEFOR/FOR/AFTER 的 patch 全部完成后才会运行。
+patch 都按照【目录名|子目录名|文件名】的字母顺序应用

@@ -62,6 +62,7 @@ PART
 （与作者同鸽，下节有看）
 ## Mod 依赖检查（Mod dependency checking）
 现在你可以在文件中任意地方使用 NEEDS 这个语法段。这不仅仅只是个 MM patch 了，这个玩意理论上可以用在任何地方：值、节点、patch，只要你喜欢，随便用。（这是前所未有的史诗级新功能）
+
 举个例子：
 ```
 PART:NEEDS[RealFuels|ModularFuelSystem]

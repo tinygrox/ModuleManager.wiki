@@ -5,10 +5,10 @@
 ## 概述
 你可以通过这 5 个命令来控制 MM 应用 patch 的顺序。这些命令应用在顶层节点。只有**一**个可以应用在特定的顶层 patch 中。
 * :FIRST 
-* :BEFORE[_modname_]
-* :FOR[_modname_]
-* :AFTER[_modname_]
-* :LAST[_modname_]
+* :BEFORE[ _modname_ ]
+* :FOR[ _modname_ ]
+* :AFTER[ _modname_ ]
+* :LAST[ _modname_ ]
 * :FINAL
 
 Patch 会根据以下顺序应用：

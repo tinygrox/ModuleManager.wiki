@@ -36,10 +36,10 @@ PART
 
 这个部件将会加载到游戏中，并在所有的 patch 和控制优先级命令中保持可调用状态。
 
-## 有效的 [_modname_]
+## 有效的 [ _modname_ ]
 MM 会通过以下操作来生成一个不区分大小写的包含 mod 名称的列表，为 NEEDS、BEFORE、AFTER 调用：
 * 扫描所有已加载的 DLL 文件，并添加 _modname_.dll 文件名到已加载 mod 列表中（仅添加 _modname_ 部分）
-* 扫描所有配置文件（configs）以便解析 FOR[_modname_] ，然后添加_modname_到已加载 mod 列表中
+* 扫描所有配置文件（configs）以便解析 FOR[ _modname_ ] ，然后添加_modname_到已加载 mod 列表中
 * 扫描 GameData 目录并将 _modname_ 添加到加载的 mod 列表中，删除文件夹名称中的空格字符（空格、tab 制表符和 Unicode/.NET 定义的某几个字符都会被删除）
 
 MM 之后会删除那些带有 NEEDS、BEFORE、AFTER 的且 _modname_ 无效的 patch
@@ -84,13 +84,13 @@ MM 之后会删除那些带有 NEEDS、BEFORE、AFTER 的且 _modname_ 无效的
 > }
 > ```
 
-## :BEFORE[_modname_]、:FOR[_modname_] 和 :AFTER[_modname_] 命令
+## :BEFORE[ _modname_ ]、:FOR[ _modname_ ] 和 :AFTER[ _modname_ ] 命令
 这些命令只会在指定的 modname 成功加载到列表后 patch 才会应用。patch 会遍历按字母顺序排列的 _modname_ 列表，应用所有的带 BEFORE、FOR 最后带 AFTER 的 patch。
 
 patch 都会按照【目录名|子目录名|文件名】的字母顺序应用
 
 ### 不推荐使用 :FOR 命令去引用你当前的 Mod 以外的其他 Mod
-其他命令（:BEFORE[_modname_]、:AFTER[_modname_]、:LAST[_modname_]）不会像 :FOR 那样记录 _modname_
+其他命令（:BEFORE[ _modname_ ]、:AFTER[ _modname_ ]、:LAST[ _modname_ ]）不会像 :FOR 那样记录 _modname_
 
 举个例子：
 

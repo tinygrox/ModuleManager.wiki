@@ -37,19 +37,22 @@ PART
 这个部件将会加载到游戏中，并在所有的 patch 和控制优先级命令中保持可调用状态。
 
 ## 有效的 [ _modname_ ]
-MM 会通过以下操作来生成一个不区分大小写的包含 mod 名称的列表，为 NEEDS、BEFORE、AFTER 调用：
+
+MM 会通过以下操作来生成一个不区分大小写的包含 mod 名称的一个列表，为 NEEDS、BEFORE、AFTER 调用：
 * 扫描所有已加载的 DLL 文件，并添加 _modname_.dll 文件名到已加载 mod 列表中（仅添加 _modname_ 部分）
-* 扫描所有配置文件（configs）以便解析 FOR[ _modname_ ] ，然后添加_modname_到已加载 mod 列表中
+* 扫描所有配置文件（CFG）并解析 FOR[ _modname_ ] 内容，然后添加 _modname_ 到已加载 mod 列表中
 * 扫描 GameData 目录并将 _modname_ 添加到加载的 mod 列表中，删除文件夹名称中的空格字符（空格、tab 制表符和 Unicode/.NET 定义的某几个字符都会被删除）
 
 MM 之后会删除那些带有 NEEDS、BEFORE、AFTER 的且 _modname_ 无效的 patch
 
-举个例子：下列 3 个的任意一个操作都会让你能引用 MyCoolMod：
+举个例子：下列 3 个的任意一个操作都能让你的 MyCoolMod 被其他 mod 所引用：
 
+有 DLL 文件且文件名或程序集名称为MyCoolMod
 > ```
 > GameData/ModMakerName/Mod/MyCoolMod.dll
 > ```
 
+使用:FOR[]
 > ```
 > %PART:FOR[MyCoolMod]
 > {
@@ -57,6 +60,7 @@ MM 之后会删除那些带有 NEEDS、BEFORE、AFTER 的且 _modname_ 无效的
 > }
 > ```
 
+存在文件夹MycoolMod
 > ```
 > GameData/MycoolMod
 > ```
